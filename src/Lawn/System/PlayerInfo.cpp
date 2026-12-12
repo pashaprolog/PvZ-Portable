@@ -109,7 +109,7 @@ void PlayerInfo::SyncDetails(DataSync& theSync)
 		}
 		for (int i = 0; i < 51; i++)
 		{
-			theSync.SyncInt32(mRandomAwardSeeds[i]);
+			theSync.SyncUInt32(mRandomAwardSeeds[i]);
 		}
 	}
 	theSync.SyncUInt32(mPlayTimeActivePlayer);
@@ -284,7 +284,7 @@ void PlayerInfo::Reset()
 	memset(mRandomUnlockedSeeds, 0, sizeof(mRandomUnlockedSeeds));
 	for (int i = 0; i < 51; i++)
 	{
-		mRandomAwardSeeds[i] = -1;
+		mRandomAwardSeeds[i] = UINT32_MAX;
 	}
 	mPlayTimeActivePlayer = 0;
 	mPlayTimeInactivePlayer = 0;

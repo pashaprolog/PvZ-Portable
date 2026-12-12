@@ -2263,7 +2263,7 @@ SeedType LawnApp::GetAwardSeedForLevel(int theLevel)
 {
 	if (theLevel >= 1 && theLevel <= 50)
 	{
-		int aStoredSeed = mPlayerInfo->mRandomAwardSeeds[theLevel];
+		uint32_t aStoredSeed = mPlayerInfo->mRandomAwardSeeds[theLevel];
 		if (aStoredSeed >= SEED_PEASHOOTER && aStoredSeed < NUM_SEEDS_IN_CHOOSER)
 		{
 			return (SeedType)aStoredSeed;
@@ -2275,7 +2275,7 @@ SeedType LawnApp::GetAwardSeedForLevel(int theLevel)
 	SeedType aAwardSeed = (SeedType)aLevelRNG.Next((uint32_t)NUM_SEEDS_IN_CHOOSER);
 	if (theLevel >= 1 && theLevel <= 50)
 	{
-		mPlayerInfo->mRandomAwardSeeds[theLevel] = (int32_t)aAwardSeed;
+		mPlayerInfo->mRandomAwardSeeds[theLevel] = (uint32_t)aAwardSeed;
 	}
 	return aAwardSeed;
 }
