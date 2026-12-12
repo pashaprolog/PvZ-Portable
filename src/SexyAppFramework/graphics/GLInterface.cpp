@@ -1240,7 +1240,14 @@ void GLInterface::UpdateViewport()
 
 	vw = width; vh = height;
 
-	// Letterbox to 4:3
+	// Android adapts to wide displays up to 16:9; other platforms preserve 4:3.
+#if defined(__ANDROID__)
+	if (width * 9 > height * 16)
+	{
+		vw = height * 16 / 9;
+		vx = (width - vw) / 2;
+	}
+#else
 	if (width * 3 > height * 4)
 	{
 		vw = height * 4 / 3;
@@ -1251,6 +1258,7 @@ void GLInterface::UpdateViewport()
 		vh = width * 3 / 4;
 		vy = (height - vh) / 2;
 	}
+#endif
 
 	glViewport(vx, vy, vw, vh);
 	mPresentationRect = Rect(

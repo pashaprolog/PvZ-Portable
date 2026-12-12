@@ -37,7 +37,11 @@ void SexyAppBase::MakeWindow()
 {
 	if (mWindow)
 	{
+#if defined(__ANDROID__)
+		SDL_SetWindowFullscreen(mWindow.get(), true);
+#else
 		SDL_SetWindowFullscreen(mWindow.get(), !mIsWindowed);
+#endif
 	}
 	else
 	{
@@ -55,7 +59,13 @@ void SexyAppBase::MakeWindow()
 		}
 
 		SDL_WindowFlags winFlags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE
-			| SDL_WINDOW_HIGH_PIXEL_DENSITY | (!mIsWindowed ? SDL_WINDOW_FULLSCREEN : 0);
+			| SDL_WINDOW_HIGH_PIXEL_DENSITY;
+#if defined(__ANDROID__)
+		winFlags |= SDL_WINDOW_FULLSCREEN;
+#else
+		if (!mIsWindowed)
+			winFlags |= SDL_WINDOW_FULLSCREEN;
+#endif
 
 		// Try OpenGL ES 2.0 first (Linux, most Windows drivers, ANGLE, etc.)
 		SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
