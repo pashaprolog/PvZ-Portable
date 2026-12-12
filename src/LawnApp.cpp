@@ -2261,9 +2261,23 @@ void LawnApp::CloseRequestAsync()
 
 SeedType LawnApp::GetAwardSeedForLevel(int theLevel)
 {
+	if (theLevel >= 1 && theLevel <= 50)
+	{
+		int aStoredSeed = mPlayerInfo->mRandomAwardSeeds[theLevel];
+		if (aStoredSeed >= SEED_PEASHOOTER && aStoredSeed < NUM_SEEDS_IN_CHOOSER)
+		{
+			return (SeedType)aStoredSeed;
+		}
+	}
+
 	int aSeed = mAppRandSeed + mPlayerInfo->mId * 1009 + theLevel * 9176;
 	MTRand aLevelRNG(aSeed);
-	return (SeedType)aLevelRNG.Next((uint32_t)NUM_SEEDS_IN_CHOOSER);
+	SeedType aAwardSeed = (SeedType)aLevelRNG.Next((uint32_t)NUM_SEEDS_IN_CHOOSER);
+	if (theLevel >= 1 && theLevel <= 50)
+	{
+		mPlayerInfo->mRandomAwardSeeds[theLevel] = (int32_t)aAwardSeed;
+	}
+	return aAwardSeed;
 }
 
 int LawnApp::GetSeedsAvailable()

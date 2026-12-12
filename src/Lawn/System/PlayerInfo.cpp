@@ -107,6 +107,10 @@ void PlayerInfo::SyncDetails(DataSync& theSync)
 		{
 			theSync.SyncUInt32(mRandomUnlockedSeeds[i]);
 		}
+		for (int i = 0; i < 51; i++)
+		{
+			theSync.SyncInt32(mRandomAwardSeeds[i]);
+		}
 	}
 	theSync.SyncUInt32(mPlayTimeActivePlayer);
 	theSync.SyncUInt32(mPlayTimeInactivePlayer);
@@ -278,6 +282,10 @@ void PlayerInfo::Reset()
 	memset(mChallengeRecords, 0, sizeof(mChallengeRecords));
 	memset(mPurchases, 0, sizeof(mPurchases));
 	memset(mRandomUnlockedSeeds, 0, sizeof(mRandomUnlockedSeeds));
+	for (int i = 0; i < 51; i++)
+	{
+		mRandomAwardSeeds[i] = -1;
+	}
 	mPlayTimeActivePlayer = 0;
 	mPlayTimeInactivePlayer = 0;
 	mHasUsedCheatKeys = 0;

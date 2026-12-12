@@ -293,6 +293,24 @@ void Board::InitLevelRandomizers()
 		}
 	}
 
+	if (mLevel > 1)
+	{
+		MTRand aPreviousLevelRNG(GetLevelRandSeed() - 1);
+		ZombieType aPreviousNormal = aZombiePool[aPreviousLevelRNG.Next((uint32_t)aZombiePoolCount)];
+		if (mZombieRandomizerMap[ZOMBIE_NORMAL] == aPreviousNormal)
+		{
+			for (int i = 0; i < aZombiePoolCount; i++)
+			{
+				ZombieType aCandidate = aZombiePool[i];
+				if (aCandidate != aPreviousNormal)
+				{
+					mZombieRandomizerMap[ZOMBIE_NORMAL] = aCandidate;
+					break;
+				}
+			}
+		}
+	}
+
 }
 
 ZombieType Board::GetRandomizedZombieType(ZombieType theZombieType)
