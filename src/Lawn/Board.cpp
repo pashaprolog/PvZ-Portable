@@ -1428,6 +1428,16 @@ void Board::InitLevel()
 		mApp->mMusic->StopAllMusic();
 	}
 	mLevel = mApp->IsAdventureMode() ? mApp->mPlayerInfo->mLevel : 0;
+	if (mLevel >= 1 && mLevel <= 50)
+	{
+		uint32_t& aStoredAwardSeed = mApp->mPlayerInfo->mRandomAwardSeeds[mLevel];
+		bool aNeedsAwardSave = aStoredAwardSeed < SEED_PEASHOOTER || aStoredAwardSeed >= NUM_SEEDS_IN_CHOOSER;
+		mApp->GetAwardSeedForLevel(mLevel);
+		if (aNeedsAwardSave)
+		{
+			mApp->WriteCurrentUserConfig();
+		}
+	}
 	InitLevelRandomizers();
 	PickBackground();
 	InitZombieWaves();
