@@ -4499,14 +4499,7 @@ void Board::MouseDown(int x, int y, int theClickCount)
 	if (mApp->mGameScene == GameScenes::SCENE_PLAYING && CanInteractWithBoardButtons() &&
 		y >= 40 && y < 72)
 	{
-		if (x >= 565 && x < 619)
-		{
-			mApp->ToggleSlowMo();
-			mSpeedControlClick = true;
-			mApp->PlaySample(Sexy::SOUND_TAP);
-			return;
-		}
-		if (x >= 623 && x < 677)
+		if (x >= 565 && x < 677)
 		{
 			mApp->ToggleFastMo();
 			mSpeedControlClick = true;
@@ -7590,27 +7583,19 @@ void Board::DrawUITop(Graphics* g)
 	if (mApp->mGameScene == GameScenes::SCENE_PLAYING)
 	{
 		constexpr int aButtonY = 40;
-		constexpr int aButtonWidth = 54;
+		constexpr int aButtonWidth = 112;
 		constexpr int aButtonHeight = 32;
-		constexpr int aSlowButtonX = 565;
-		constexpr int aFastButtonX = 623;
+		constexpr int aButtonX = 565;
 		const Color aActiveColor(48, 106, 48, 235);
 		const Color aInactiveColor(32, 32, 32, 220);
 
-		g->SetColor(gSlowMo ? aActiveColor : aInactiveColor);
-		g->FillRect(aSlowButtonX, aButtonY, aButtonWidth, aButtonHeight);
+		g->SetColor(gFastMo ? aActiveColor : aInactiveColor);
+		g->FillRect(aButtonX, aButtonY, aButtonWidth, aButtonHeight);
 		g->SetColor(Color(220, 220, 220, 240));
-		g->DrawRect(Rect(aSlowButtonX, aButtonY, aButtonWidth, aButtonHeight));
+		g->DrawRect(Rect(aButtonX, aButtonY, aButtonWidth, aButtonHeight));
 		g->SetFont(Sexy::FONT_CONTINUUMBOLD14);
 		g->SetColor(Color::White);
-		g->DrawString("0.25x", aSlowButtonX + (aButtonWidth - Sexy::FONT_CONTINUUMBOLD14->StringWidth("0.25x")) / 2, aButtonY + 9);
-
-		g->SetColor(gFastMo ? aActiveColor : aInactiveColor);
-		g->FillRect(aFastButtonX, aButtonY, aButtonWidth, aButtonHeight);
-		g->SetColor(Color(220, 220, 220, 240));
-		g->DrawRect(Rect(aFastButtonX, aButtonY, aButtonWidth, aButtonHeight));
-		g->SetColor(Color::White);
-		g->DrawString("20x", aFastButtonX + (aButtonWidth - Sexy::FONT_CONTINUUMBOLD14->StringWidth("20x")) / 2, aButtonY + 9);
+		g->DrawString("3x", aButtonX + (aButtonWidth - Sexy::FONT_CONTINUUMBOLD14->StringWidth("3x")) / 2, aButtonY + 9);
 	}
 #endif
 
